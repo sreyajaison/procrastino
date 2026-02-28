@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Focus Timer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+background:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470') no-repeat center center/cover;
+transition:0.5s;
+}
+
+/* Blur + Dark Overlay */
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:inherit;
+filter:blur(15px);
+z-index:-2;
+animation:wind 6s infinite alternate ease-in-out;
+}
+
+body::after{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+z-index:-1;
+}
+
+@keyframes wind{
+0%{transform:scale(1);}
+100%{transform:scale(1.05);}
+}
+
+/* Glass Box */
+.container{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+padding:50px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 40px rgba(0,0,0,0.8);
+}
+
+/* Title */
+h1{
+color:#ff8c00;
+font-size:42px;
+font-weight:bold;
+letter-spacing:3px;
+}
+
+/* Timer */
+#timer{
+font-size:48px;
+font-weight:bold;
+color:gold;
+text-shadow:0 0 20px gold;
+margin:20px 0;
+}
+
+/* Buttons */
+button{
+padding:10px 20px;
+border:none;
+border-radius:30px;
+margin:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.start{background:#ff9800;color:white;}
+.pause{background:#ffd700;}
+.resume{background:#4CAF50;color:white;}
+.reset{background:#2196F3;color:white;}
+
+.music{
+position:absolute;
+top:20px;
+left:20px;
+background:rgba(255,255,255,0.2);
+border-radius:50%;
+padding:12px;
+cursor:pointer;
+}
+
+/* Motivation Sun Tab */
+.sunTab{
+position:absolute;
+top:20px;
+right:20px;
+background:linear-gradient(145deg,#ffcc33,#ff9900);
+padding:10px 20px;
+border-radius:30px;
+font-weight:bold;
+box-shadow:0 0 20px orange;
+}
+
+/* Alert */
+.alert{
+display:none;
+background:red;
+color:white;
+padding:12px;
+margin-top:15px;
+border-radius:15px;
+font-weight:bold;
+}
+
+/* Popup */
+.popup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:linear-gradient(145deg,#fff9c4,#ffe082);
+padding:40px;
+border-radius:25px;
+box-shadow:0 0 40px rgba(0,0,0,0.8);
+text-align:center;
+font-size:20px;
+}
+
+.popup button{
+background:orange;
+color:white;
+margin-top:15px;
+}
+
+/* Show Result Button */
+.resultBtn{
+position:absolute;
+bottom:25px;
+right:25px;
+background:#ffe082;
+padding:12px 20px;
+border-radius:30px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 15px orange;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sunTab">☀ Stay Focused & Shine</div>
+
+<div class="music" onclick="playMusic()" ondblclick="stopMusic()">🎵</div>
+
+<div class="container">
+<h1>FOCUS TIMER</h1>
+
+<div id="timer">25:00</div>
+
+<button class="start" onclick="showPopup()">Start Focus</button><br>
+<button class="pause" onclick="pauseTimer()">Pause</button>
+<button class="resume" onclick="resumeTimer()">Resume</button>
+<button class="reset" onclick="resetTimer()">Reset</button>
+
+<div id="alertMsg" class="alert">⚠ Hey Buddy! Don’t get distracted 💛</div>
+<div id="distractionCount"></div>
+
+</div>
+
+<div class="resultBtn" onclick="goToResults()">🌟 Show Result</div>
+
+<div class="popup" id="popup">
+💛 All the best buddy 😊<br><br>
+<button onclick="startTimer()">Let’s Focus</button>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="alarmSound">
+<source src="https://www.soundjay.com/button/sounds/beep-07.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let totalTime=1500;
+let time=totalTime;
+let timerInterval;
+let running=false;
+let distractions=0;
+
+function updateDisplay(){
+let m=Math.floor(time/60);
+let s=time%60;
+document.getElementById("timer").innerText=
+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+
+function showPopup(){
+document.getElementById("popup").style.display="block";
+}
+
+function startTimer(){
+document.getElementById("popup").style.display="none";
+running=true;
+timerInterval=setInterval(()=>{
+if(time>0){
+time--;
+updateDisplay();
+}else{
+clearInterval(timerInterval);
+running=false;
+}
+},1000);
+}
+
+function pauseTimer(){clearInterval(timerInterval);running=false;}
+function resumeTimer(){if(!running){startTimer();}}
+function resetTimer(){
+clearInterval(timerInterval);
+time=totalTime;
+updateDisplay();
+running=false;
+}
+
+function playMusic(){
+document.getElementById("bgMusic").play();
+}
+function stopMusic(){
+document.getElementById("bgMusic").pause();
+}
+
+document.addEventListener("visibilitychange",function(){
+if(document.hidden && running){
+distractions++;
+document.getElementById("distractionCount").innerText=
+"Distractions: "+distractions;
+document.getElementById("alertMsg").style.display="block";
+document.getElementById("alarmSound").play();
+setTimeout(()=>{document.getElementById("alertMsg").style.display="none";},3000);
+}
+});
+
+function goToResults(){
+localStorage.setItem("distractions",distractions);
+window.location.href="page4.html";
+}
+
+updateDisplay();
+</script>
+
+</body>
+</html>

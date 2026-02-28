@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProcrasTino</title>
+
+<!-- Premium Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-family:'Poppins', sans-serif;
+    color:white;
+    overflow:hidden;
+    position:relative;
+}
+
+/* 🌴 Moving Palm Background */
+body::before{
+    content:"";
+    position:absolute;
+    width:110%;
+    height:110%;
+    background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") no-repeat center center/cover;
+    animation:moveBackground 40s ease-in-out infinite alternate;
+    z-index:-2;
+}
+
+@keyframes moveBackground{
+    0%{transform:scale(1) translateX(0);}
+    100%{transform:scale(1.1) translateX(-60px);}
+}
+
+/* Dark overlay */
+body::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    z-index:-1;
+}
+
+/* Top Left Logo */
+.logo{
+    position:absolute;
+    top:25px;
+    left:30px;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:1px;
+    color:#FFD166;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.logo span{
+    font-size:28px;
+}
+
+/* Main Container */
+.container{
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* App Name */
+h1{
+    font-family:'Playfair Display', serif;
+    font-size:100px;
+    font-weight:900;
+    letter-spacing:4px;
+    background:linear-gradient(45deg,#FFD166,#F4978E,#F72585);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 40px rgba(255,255,255,0.3);
+}
+
+/* Quote */
+.quote{
+    margin-top:30px;
+    font-size:22px;
+    font-weight:300;
+    max-width:750px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.7;
+}
+
+/* Button */
+.btn{
+    margin-top:60px;
+    padding:16px 50px;
+    font-size:20px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff9a9e,#fad0c4);
+    color:#333;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 30px rgba(255,255,255,0.6);
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 40px rgba(255,255,255,1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌟 Small Logo -->
+<div class="logo">
+    <span>⏳</span> ProcrasTino
+</div>
+
+<div class="container">
+    <h1>ProcrasTino</h1>
+
+    <p class="quote">
+        "The secret to getting ahead is getting started. 
+        Stop waiting for tomorrow — your dreams deserve today." 📚
+    </p>
+
+    <button class="btn" onclick="goNext()">Get Started →</button>
+</div>
+
+<script>
+function goNext(){
+    window.location.href="page2.html";
+}
+</script>
+
+</body>
+</html>

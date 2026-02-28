@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Results</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Segoe UI',sans-serif;
+color:white;
+background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
+position:relative;
+overflow:hidden;
+}
+
+/* Dark Overlay + Blur */
+body::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,30,0.75);
+backdrop-filter:blur(10px);
+z-index:-1;
+}
+}
+
+/* Blur Effect */
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:inherit;
+filter:blur(12px);
+z-index:-1;
+}
+
+/* Glass Box */
+.resultBox{
+background:rgba(0,0,0,0.75);
+padding:45px;
+border-radius:25px;
+width:480px;
+text-align:center;
+box-shadow:0 0 40px rgba(255,255,255,0.15);
+}
+
+/* Handwritten Title */
+.resultTitle{
+font-family:'Pacifico',cursive;
+font-size:50px;
+margin-bottom:25px;
+}
+
+/* Info */
+.info{
+margin:12px 0;
+font-size:18px;
+}
+
+/* Score */
+.score{
+font-size:30px;
+font-weight:bold;
+color:gold;
+margin:15px 0;
+text-shadow:0 0 15px gold;
+}
+
+/* Buttons */
+button{
+margin:10px;
+padding:10px 22px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+font-weight:bold;
+font-size:15px;
+}
+
+.reportBtn{
+background:#4CAF50;
+color:white;
+}
+
+.endBtn{
+background:#ff4d4d;
+color:white;
+}
+
+button:hover{
+opacity:0.85;
+}
+
+/* Popup */
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+justify-content:center;
+align-items:center;
+}
+
+.popupContent{
+background:white;
+color:black;
+padding:35px;
+border-radius:20px;
+text-align:center;
+width:320px;
+font-size:18px;
+}
+
+.okBtn{
+margin-top:15px;
+padding:8px 15px;
+background:orange;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="resultBox">
+
+<div class="resultTitle">Results</div>
+
+<div class="info" id="distractionCount"></div>
+<div class="info" id="mostApp"></div>
+
+<div class="score" id="scoreDisplay"></div>
+
+<button class="reportBtn" onclick="showReport()">Report</button>
+<button class="endBtn" onclick="showEndPopup()">End</button>
+
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popupBox">
+<div class="popupContent">
+<div id="popupMessage"></div>
+<button class="okBtn" onclick="closePopup()">OK</button>
+</div>
+</div>
+
+<script>
+
+/* Get Distraction Data */
+let distractions = parseInt(localStorage.getItem("distractions")) || 0;
+
+/* Example App Data Logic */
+let mostApp = "Tab Switching";
+if(distractions >= 3){
+mostApp = "Social Media";
+}
+if(distractions >= 6){
+mostApp = "Instagram";
+}
+
+/* Score Logic */
+let score = 100 - (distractions * 10);
+if(score < 0) score = 0;
+
+/* Display Data */
+document.getElementById("distractionCount").innerText =
+"Distractions: " + distractions;
+
+document.getElementById("mostApp").innerText =
+"Most Distracted App: " + mostApp;
+
+document.getElementById("scoreDisplay").innerText =
+"Score: " + score;
+
+/* Report Button */
+function showReport(){
+let message = "";
+
+if(score >= 90){
+message = "🌟 Excellent Focus!";
+}
+else if(score >= 75){
+message = "✨ Very Good!";
+}
+else if(score >= 60){
+message = "👍 Good!";
+}
+else{
+message = "💛 Average - You Can Improve!";
+}
+
+document.getElementById("popupMessage").innerText = message;
+document.getElementById("popupBox").style.display = "flex";
+}
+
+/* End Button */
+function showEndPopup(){
+document.getElementById("popupMessage").innerText =
+"🌌 'The future depends on what you do today.'\n\nThank you for focusing 💙";
+document.getElementById("popupBox").style.display = "flex";
+}
+
+function closePopup(){
+document.getElementById("popupBox").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
