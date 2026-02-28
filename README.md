@@ -116,7 +116,7 @@ No installation required.
 
 Simply clone the repository:
 
-git clone https://github.com/your-username/procrastino.git
+git clone https://github.com/sreyajaison/procrastino.git
 Run
 
 Open the main file in your browser:
